@@ -1,16 +1,30 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
+        HashMap<Character, Integer> map = new HashMap<>();
+
         if(s.length() != t.length()){
             return false;
         }
 
-        char[] ravi = s.toCharArray();
-        char[] kumar = t.toCharArray();
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
 
-        Arrays.sort(ravi);
-        Arrays.sort(kumar);
+        for (int i = 0; i < t.length(); i++) {
+            char ch = t.charAt(i);
 
-        return Arrays.equals(ravi , kumar);
-       
+            if (!map.containsKey(ch)) {
+                return false;
+            }
+
+            map.put(ch, map.get(ch) - 1);
+
+            if (map.get(ch) < 0) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
