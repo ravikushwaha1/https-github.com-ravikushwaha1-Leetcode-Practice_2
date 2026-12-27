@@ -1,18 +1,28 @@
 class Solution {
     public boolean isPalindrome(String s) {
-       //String ravi = s.toLowerCase().replaceAll("[\\s\\d]", ""); 
-       String ravi = s.toLowerCase().replaceAll("[^a-z0-9]", ""); 
-       int  first = 0;
-       int  last = ravi.length() - 1;
+        String ravi = s.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+        int left = 0;
+        int right = ravi.length() - 1;
 
-       while(first < last){
-        if(ravi.charAt(first) != ravi.charAt(last)){
-        return false;
+        while (left < right) {
+            // char ch = ravi.charAt(left);
+            // ravi.charAt(left) = ravi.charAt(right);
+            // ravi.charAt(right) = ch;
+            // left++;
+            // right--;
+
+            if (ravi.charAt(left) != ravi.charAt(right)) {
+                return false;
+            } else {
+                // return true;
+                left++;
+                right--;
+            }
+
         }
-        first++;
-        last--;
-       }
-      return true;
-       
+        return true;
+
     }
 }
+//Time Complexity :- 0(n)
+//Space Complexity :- 0(n)
