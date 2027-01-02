@@ -1,31 +1,32 @@
 class Solution {
     public boolean isValid(String s) {
-      Deque<Character> ravi =  new ArrayDeque<>();
-      
-    
+        Stack<Character> ravi = new Stack<>();
 
-      for(int i = 0; i < s.length();i++){
-        char ch = s.charAt(i);
-        
-        if(ch == '('){
-            ravi.push(')');
-        }else if(ch == '{'){
-            ravi.push('}');
-        }else if(ch == '['){
-            ravi.push(']');
-        }else{
-            if(ravi.isEmpty()){
-                return false;
-            }
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
 
-            char expected = ravi.pop();
-            if(expected != ch){
-                return false;
+            if (ch == '(' || ch == '{' || ch == '[') {
+                ravi.push(ch);
+            } else {
+
+                if (ravi.isEmpty()) {
+                    return false;
+                }
+
+                if (ch == ')' && ravi.peek() == '(') {
+                    ravi.pop();
+
+                } else if (ch == '}' && ravi.peek() == '{') {
+                    ravi.pop();
+                } else if (ch == ']' && ravi.peek() == '[') {
+                    ravi.pop();
+                } else {
+                    return false;
+                }
+
             }
         }
+        return ravi.isEmpty();
 
-
-      }
-      return ravi.isEmpty();
     }
 }
